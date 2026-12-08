@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coach Dashboard</title>
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coaches">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#141414;--dim:#6b6b6b;--line:#e7e6e2;--soft:#f0efeb;--accent:#ff6b00;--accent-ink:#fff;--ok:#16a34a;--warn:#b45309;--bad:#dc2626;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111214;--card:#1a1b1e;--ink:#f1f1f1;--dim:#9a9a9a;--line:#2a2b2f;--soft:#222327;--shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111214;--card:#1a1b1e;--ink:#f1f1f1;--dim:#9a9a9a;--line:#2a2b2f;--soft:#222327;--shadow:none}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 120px}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bar h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;flex:1}
+.ibtn{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-weight:600;font-size:15px}
+.ibtn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.search{position:relative}
+.search input{width:100%;height:54px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 48px 0 46px;font-size:18px;box-shadow:var(--shadow);outline:none}
+.search input:focus{border-color:var(--accent)}
+.search .ico{position:absolute;left:16px;top:16px;width:22px;height:22px;color:var(--dim)}
+.search .clr{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--dim);font-size:22px}
+.recent{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.recent::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{color:var(--dim);font-weight:500}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.lbl{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:18px 2px 8px}
+/* list */
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px 12px 12px;min-height:72px;box-shadow:var(--shadow);text-align:left;width:100%}
+.row.sel{outline:2px solid var(--accent);outline-offset:-1px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:15px}
+.row .mid{flex:1}
+.row .nm{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--dim);vertical-align:1px}
+.pill.Active{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pill.Paused{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--line)}
+.star.on{color:var(--accent)}
+.empty{text-align:center;color:var(--dim);padding:40px 16px}
+.banner{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.banner button{border:0;background:none;color:var(--accent);font-weight:700;padding:8px}
+/* panels */
+.panel{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.phead{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 10px;border-bottom:1px solid var(--line)}
+.phead h2{flex:1;margin:0;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbody{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 120px}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hero .av{width:60px;height:60px;font-size:20px}
+.hero h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.hero .sub{color:var(--dim);font-size:15px;margin-top:4px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.act{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.act.big{grid-column:1/-1;height:58px;background:var(--accent);border-color:var(--accent);color:#fff;font-size:17px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.box p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.box.warnbox{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.prog h5{margin:14px 0 6px;font-size:16px}
+.prog h5:first-child{margin-top:0}
+.prog ul{margin:0;padding-left:18px}
+.prog li{margin:3px 0}
+.frame{width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff}
+.note{font-size:13px;color:var(--dim);margin:6px 2px 10px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft)}
+/* form */
+.f{display:block;margin-bottom:14px}
+.f span{display:block;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px;outline:none}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;height:42px;border:0;border-radius:9px;background:none;font-weight:700}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+.hint{font-size:13px;color:var(--dim);margin-top:6px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+/* menu, toast, lock */
+.menu{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));top:calc(64px + env(safe-area-inset-top));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;min-width:220px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:600}
+.menu button:hover{background:var(--soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;max-width:calc(100% - 32px)}
+.toast button{border:0;background:none;color:var(--accent);font-weight:800;padding:8px 10px}
+.lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.lock .card{width:100%;max-width:340px;text-align:center}
+.lock h2{margin:12px 0 4px;font-size:24px}
+.lock p{color:var(--dim);margin:0 0 18px;font-size:15px}
+.lock input{width:100%;height:58px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center;font-size:26px;letter-spacing:.4em;outline:none}
+.lock input:focus{border-color:var(--accent)}
+.lock .err{color:var(--bad);min-height:22px;margin-top:8px;font-size:14px}
+.lock .logo{width:64px;height:64px;border-radius:16px}
+.lock .link{border:0;background:none;color:var(--dim);margin-top:14px;padding:10px;font-size:14px}
+mark{background:color-mix(in srgb,var(--accent) 25%,transparent);color:inherit;border-radius:3px}
+@media (min-width:700px){.row{padding:14px 10px 14px 14px}.wrap{padding-top:12px}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:slide .16s ease-out}@keyframes slide{from{transform:translateY(14px)}to{transform:none}}}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock" hidden>
+  <div class="card">
+    <img class="logo" src="data:image/png;base64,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" alt="">
+    <h2 id="lockTitle">Coach Dashboard</h2>
+    <p id="lockMsg">Enter your PIN</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="PIN" autocomplete="off">
+      <input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" aria-label="Confirm PIN" placeholder="confirm" hidden style="margin-top:10px">
+      <div class="err" id="lockErr"></div>
+      <button class="act big" style="width:100%" type="submit" id="lockBtn">Unlock</button>
+    </form>
+    <button class="link" id="skipPin" type="button" hidden>Skip — no PIN on this device</button>
+  </div>
+</div>
+
+<main class="wrap" id="home" hidden>
+  <div class="top">
+    <div class="bar">
+      <h1>Clients</h1>
+      <button class="ibtn primary" id="addBtn" type="button" aria-label="Add client">＋ Add</button>
+      <button class="ibtn" id="menuBtn" type="button" aria-label="Menu">•••</button>
+    </div>
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search clients…   ( / )" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Search clients">
+      <button class="clr" id="clr" type="button" aria-label="Clear search" hidden>×</button>
+    </div>
+    <div class="recent" id="recent"></div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div id="sampleBanner" class="banner" hidden><span>Showing 5 sample clients.</span><button type="button" id="rmSamples">Remove samples</button></div>
+  <div class="lbl" id="listLbl"></div>
+  <div class="list" id="list" role="listbox" aria-label="Clients"></div>
+</main>
+
+<div class="menu" id="menu" hidden>
+  <button type="button" data-m="import">Import clients (paste / CSV)</button>
+  <button type="button" data-m="exportJson">Export backup (JSON)</button>
+  <button type="button" data-m="exportCsv">Export spreadsheet (CSV)</button>
+  <button type="button" data-m="theme">Theme: <span id="themeName">System</span></button>
+  <button type="button" data-m="pin">Set / change PIN</button>
+  <button type="button" data-m="lock">Lock now</button>
+</div>
+
+<section class="panel" id="view" hidden aria-label="Client">
+  <div class="phead"><button class="ibtn" type="button" data-back aria-label="Back">‹ Back</button><h2 id="vTitle"></h2><button class="ibtn" type="button" id="vEdit">Edit</button></div>
+  <div class="pbody" id="vBody"></div>
+</section>
+
+<section class="panel" id="edit" hidden aria-label="Edit client">
+  <div class="phead"><button class="ibtn" type="button" data-back aria-label="Cancel">Cancel</button><h2 id="eTitle">New client</h2><button class="ibtn primary" type="submit" form="eForm">Save</button></div>
+  <div class="pbody">
+    <form id="eForm" autocomplete="off">
+      <label class="f"><span>Name *</span><input name="name" required autocapitalize="words"></label>
+      <label class="f"><span>Program name</span><input name="programName" placeholder="e.g. 4-Week Foundation"></label>
+      <div class="seg" role="tablist"><button type="button" data-pt="link" class="on">Program link</button><button type="button" data-pt="inline">Write it here</button></div>
+      <label class="f" data-show="link"><span>Program link</span><input name="programUrl" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…  (GitHub, Google Sheet, Notion, PDF, Trainerize)"></label>
+      <label class="f" data-show="inline" hidden><span>Program</span><textarea name="programContent" rows="10" placeholder="## Day 1 — Upper&#10;- Bench press 3x8 @ 135&#10;- Cable row 3x12&#10;&#10;## Day 2 — Lower&#10;- Goblet squat 3x10"></textarea><div class="hint">Start a day with ##. Each exercise on its own line starting with -.</div></label>
+      <div class="two">
+        <label class="f"><span>Status</span><select name="status"><option>Active</option><option>Paused</option><option>Archived</option></select></label>
+        <label class="f"><span>Check-in day</span><select name="checkInDay"><option value="">—</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+      </div>
+      <label class="f"><span>Tags</span><input name="tags" placeholder="online, in-person, nutrition"></label>
+      <div class="two">
+        <label class="f"><span>Phone</span><input name="phone" type="tel" inputmode="tel"></label>
+        <label class="f"><span>Email</span><input name="email" type="text" inputmode="email" autocapitalize="off"></label>
+      </div>
+      <label class="f"><span>Goals</span><textarea name="goals" rows="2"></textarea></label>
+      <label class="f"><span>Injuries / limitations</span><textarea name="limitations" rows="2"></textarea></label>
+      <label class="f"><span>Notes</span><textarea name="notes" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="pinned"> Pin to top</label>
+    </form>
+  </div>
+</section>
+
+<section class="panel" id="imp" hidden aria-label="Import">
+  <div class="phead"><button class="ibtn" type="button" data-back>Cancel</button><h2>Import clients</h2><button class="ibtn primary" type="button" id="impGo" disabled>Import</button></div>
+  <div class="pbody">
+    <label class="f"><span>Paste a list — one client per line</span><textarea id="impText" rows="8" placeholder="Cori Yarbrough, https://isa.github.io/cori, Upper/lower split&#10;Blake  https://isa.github.io/blake&#10;Maria - https://isa.github.io/maria - Spanish"></textarea><div class="hint">Name first. A link anywhere in the line is picked up. Anything else becomes notes.</div></label>
+    <label class="f"><span>…or upload a CSV or a JSON backup</span><input id="impFile" type="file" accept=".csv,.txt,.json,text/csv,application/json"></label>
+    <div class="hint">CSV columns (any order, header row): name, link, notes — optional: phone, email, tags, status, program name, goals, limitations, check-in day.</div>
+    <div class="lbl" id="impCount"></div>
+    <div class="list" id="impPreview"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+
+<script>
+{
+/* ═════════ STORAGE (swap this object for Supabase/Firebase later) ═════════ */
+const LS_DATA = 'cd_data_v1', LS_SET = 'cd_settings_v1';
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let KEY = null;
+async function deriveKey(pin, salt) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const LocalStore = {
+  raw() { try { return JSON.parse(localStorage.getItem(LS_DATA) || 'null'); } catch (e) { return null; } },
+  hasPin() { const r = this.raw(); return !!(r && r.enc); },
+  async unlock(pin) {
+    const r = this.raw(); const key = await deriveKey(pin, unb64(r.salt));
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(r.iv) }, key, unb64(r.data)); // throws on wrong PIN
+    KEY = { key, salt: r.salt }; return JSON.parse(dec.decode(plain));
+  },
+  loadPlain() { const r = this.raw(); return r && !r.enc ? r.clients : null; },
+  async save(clients) {
+    let rec;
+    if (KEY) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, KEY.key, enc.encode(JSON.stringify(clients)));
+      rec = { v: 1, enc: true, salt: KEY.salt, iv: b64(iv), data: b64(data) };
+    } else rec = { v: 1, enc: false, clients };
+    try { localStorage.setItem(LS_DATA, JSON.stringify(rec)); return true; } catch (e) { toast('Could not save — storage full or blocked'); return false; }
+  },
+  async setPin(pin, clients) {
+    if (pin) { const salt = crypto.getRandomValues(new Uint8Array(16)); KEY = { key: await deriveKey(pin, salt), salt: b64(salt) }; }
+    else KEY = null;
+    return this.save(clients);
+  }
+};
+const Store = LocalStore;
+const settings = (() => { try { return JSON.parse(localStorage.getItem(LS_SET) || '{}'); } catch (e) { return {}; } })();
+const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {} };
+
+/* ═════════ SEED DATA ═════════ */
+const now = Date.now(), day = 864e5;
+const SEED = [
+  { name: 'Jennifer Smith', programName: '12-Week Recomp', status: 'Active', tags: ['online', 'nutrition'], programType: 'link', programUrl: 'https://docs.google.com/spreadsheets/d/EXAMPLE-jennifer', phone: '4075550142', email: 'jen@example.com', goals: 'Lose 15 lb, first pull-up', limitations: 'Left knee — no deep lunges', notes: 'Prefers morning check-ins. Vegetarian.', checkInDay: 'Monday', pinned: true },
+  { name: 'Marcus Lee', programName: 'Strength Block A', status: 'Active', tags: ['in-person'], programType: 'inline', programContent: '## Day 1 — Lower\n- Trap bar deadlift 5x5 @ 225\n- Bulgarian split squat 3x8 / leg\n- Hamstring curl 3x12\n\n## Day 2 — Upper\n- Bench press 5x5 @ 165\n- Chest-supported row 4x10\n- Lateral raise 3x15', phone: '4075550187', goals: 'Deadlift 315', limitations: '', notes: 'Trains Tue/Fri 6am at Crunch.', checkInDay: 'Friday', pinned: false },
+  { name: 'Priya Patel', programName: 'Postpartum Rebuild', status: 'Paused', tags: ['online'], programType: 'link', programUrl: 'https://www.notion.so/EXAMPLE-priya-program', phone: '3215550133', email: 'priya@example.com', goals: 'Core and pelvic floor strength', limitations: 'Diastasis recti — no crunches', notes: 'Paused until January.', checkInDay: 'Wednesday', pinned: false },
+  { name: 'Daniel Ortiz', programName: 'Marathon Strength', status: 'Active', tags: ['online', 'running'], programType: 'link', programUrl: 'https://example.com/daniel-program.pdf', phone: '4075550199', goals: 'Sub-4 marathon, no injuries', limitations: 'Tight right IT band', notes: '', checkInDay: 'Sunday', pinned: false },
+  { name: 'Grace Kim', programName: 'Glute Focus', status: 'Archived', tags: ['in-person'], programType: 'link', programUrl: 'https://app.trainerize.com/EXAMPLE-grace', phone: '', goals: '', limitations: '', notes: 'Finished program in October.', checkInDay: '', pinned: false }
+].map((c, i) => Object.assign({ id: 'seed' + i, phone: '', email: '', programUrl: '', programContent: '', notes: '', goals: '', limitations: '', checkInDay: '', sample: true, createdAt: now - (10 + i) * day, updatedAt: now - i * 2 * day, lastOpenedAt: 0 }, c));
+
+/* ═════════ STATE + HELPERS ═════════ */
+let CLIENTS = [], FILTER = 'all', SEL = 0, RESULTS = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const initials = n => String(n).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+const fmtDate = t => t ? new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) : '—';
+const fixUrl = u => { u = String(u || '').trim(); return !u ? '' : /^[a-z]+:\/\//i.test(u) ? u : 'https://' + u; };
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '';
+const digits = p => String(p || '').replace(/[^\d+]/g, '');
+const byId = id => CLIENTS.find(c => c.id === id);
+async function persist() { await Store.save(CLIENTS); }
+
+let toastT = null, undoFn = null;
+function toast(msg, undo) {
+  $('toastMsg').textContent = msg; undoFn = undo || null; $('toastUndo').hidden = !undo; $('toast').hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, undo ? 6000 : 2200);
+}
+$('toastUndo').onclick = () => { if (undoFn) undoFn(); $('toast').hidden = true; };
+
+/* ═════════ FUZZY SEARCH ═════════ */
+function lev1(a, b) { // true if edit distance ≤ 1 (incl. one swap)
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++e > 1) return false;
+    if (a[i + 1] === b[j] && a[i] === b[j + 1]) { i += 2; j += 2; continue; }
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+function subseq(q, w) { let i = 0; for (const ch of w) if (ch === q[i]) i++; return i === q.length; }
+function tokenScore(t, words) {
+  let best = 0;
+  for (const w of words) {
+    if (w.startsWith(t)) best = Math.max(best, 100 - (w.length - t.length));
+    else if (w.includes(t)) best = Math.max(best, 60);
+    else if (t.length >= 3 && lev1(t, w.slice(0, t.length))) best = Math.max(best, 45);
+    else if (t.length >= 4 && lev1(t, w)) best = Math.max(best, 45);
+    else if (t.length >= 3 && subseq(t, w)) best = Math.max(best, 25);
+  }
+  return best;
+}
+function score(c, toks) {
+  const nameW = norm(c.name).split(/[^a-z0-9]+/).filter(Boolean);
+  const otherW = norm([c.programName, (c.tags || []).join(' '), c.phone].join(' ')).split(/[^a-z0-9]+/).filter(Boolean);
+  let total = 0;
+  for (const t of toks) {
+    const s = Math.max(tokenScore(t, nameW) * 1.5, tokenScore(t, otherW) * 0.6);
+    if (!s) return 0;
+    total += s;
+  }
+  return total;
+}
+
+/* ═════════ HOME ═════════ */
+function visible() {
+  return CLIENTS.filter(c => FILTER === 'archived' ? c.status === 'Archived'
+    : FILTER === 'all' ? c.status !== 'Archived'
+    : FILTER.startsWith('s:') ? c.status === FILTER.slice(2)
+    : (c.tags || []).includes(FILTER.slice(2)) && c.status !== 'Archived');
+}
+function hl(name, toks) {
+  let out = esc(name);
+  toks.filter(t => t.length > 1).forEach(t => { out = out.replace(new RegExp('(^|\\s)(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '$1<mark>$2</mark>'); });
+  return out;
+}
+function rowHTML(c, i, toks) {
+  const sub = [c.programName || (c.programType === 'inline' ? 'Written program' : (c.programUrl ? hostOf(c.programUrl) : 'No program yet')), fmtDate(c.updatedAt)].filter(Boolean).join(' · ');
+  return '<div class="row' + (i === SEL ? ' sel' : '') + '" role="option" data-open="' + esc(c.id) + '" tabindex="-1">' +
+    '<div class="av">' + esc(initials(c.name)) + '</div>' +
+    '<div class="mid"><div class="nm">' + hl(c.name, toks) + ' <span class="pill ' + esc(c.status) + '">' + esc(c.status) + '</span></div><div class="sub">' + esc(sub) + '</div></div>' +
+    '<button class="star' + (c.pinned ? ' on' : '') + '" type="button" data-pin="' + esc(c.id) + '" aria-label="' + (c.pinned ? 'Unpin' : 'Pin') + '">★</button></div>';
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'Link'; } }
+function renderHome() {
+  const q = $('q').value.trim();
+  const toks = norm(q).split(/\s+/).filter(Boolean);
+  let list = visible();
+  if (toks.length) {
+    const pool = FILTER === 'all' ? CLIENTS : list; // search everything, archived included, when no filter
+    list = pool.map(c => [c, score(c, toks)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || (b[0].pinned - a[0].pinned) || (a[0].status === 'Archived') - (b[0].status === 'Archived')).map(x => x[0]);
+  } else {
+    list = list.slice().sort((a, b) => (b.pinned - a.pinned) || ((b.lastOpenedAt || 0) - (a.lastOpenedAt || 0)) || a.name.localeCompare(b.name));
+  }
+  RESULTS = list; if (SEL >= list.length) SEL = Math.max(0, list.length - 1);
+  $('clr').hidden = !q;
+  $('listLbl').textContent = toks.length ? list.length + ' match' + (list.length === 1 ? '' : 'es') : (FILTER === 'archived' ? 'Archived' : 'All clients') + ' · ' + list.length;
+  $('list').innerHTML = list.length ? list.map((c, i) => rowHTML(c, i, toks)).join('')
+    : '<div class="empty">' + (CLIENTS.length ? 'No clients match “' + esc(q) + '”.' : 'No clients yet. Tap <b>＋ Add</b> or import your list from the ••• menu.') + '</div>';
+  // recent
+  const rec = (settings.recent || []).map(byId).filter(c => c && c.status !== 'Archived').slice(0, 6);
+  $('recent').innerHTML = rec.length && !q ? rec.map(c => '<button class="chip" type="button" data-open="' + esc(c.id) + '">' + esc(c.name.split(' ')[0]) + ' <small>' + esc((c.name.split(' ')[1] || '').charAt(0)) + '</small></button>').join('') : '';
+  $('recent').hidden = !(rec.length && !q);
+  // filters
+  const tags = [...new Set(CLIENTS.flatMap(c => c.tags || []))].sort();
+  const f = [['all', 'All'], ['s:Active', 'Active'], ['s:Paused', 'Paused'], ...tags.map(t => ['t:' + t, '#' + t]), ['archived', 'Archived']];
+  $('filters').innerHTML = f.map(x => '<button class="chip' + (FILTER === x[0] ? ' on' : '') + '" type="button" data-filter="' + esc(x[0]) + '">' + esc(x[1]) + '</button>').join('');
+  $('sampleBanner').hidden = !CLIENTS.some(c => c.sample);
+}
+$('q').addEventListener('input', () => { SEL = 0; renderHome(); });
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); SEL = Math.min(SEL + 1, RESULTS.length - 1); renderHome(); scrollSel(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); SEL = Math.max(SEL - 1, 0); renderHome(); scrollSel(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (RESULTS[SEL]) go('#/c/' + RESULTS[SEL].id); }
+  else if (e.key === 'Escape' && !location.hash) { $('q').value = ''; SEL = 0; renderHome(); }
+});
+function scrollSel() { const el = $('list').querySelector('.sel'); if (el) el.scrollIntoView({ block: 'nearest' }); }
+$('clr').onclick = () => { $('q').value = ''; SEL = 0; renderHome(); $('q').focus(); };
+document.addEventListener('click', async e => {
+  const pin = e.target.closest('[data-pin]');
+  if (pin) { e.stopPropagation(); const c = byId(pin.dataset.pin); c.pinned = !c.pinned; await persist(); renderHome(); return; }
+  const op = e.target.closest('[data-open]'); if (op) { go('#/c/' + op.dataset.open); return; }
+  const fl = e.target.closest('[data-filter]'); if (fl) { FILTER = fl.dataset.filter; SEL = 0; renderHome(); return; }
+  if (e.target.closest('[data-back]')) { history.length > 1 && location.hash ? history.back() : go(''); return; }
+  if (!e.target.closest('#menu') && !e.target.closest('#menuBtn')) $('menu').hidden = true;
+});
+$('rmSamples').onclick = async () => { const kept = CLIENTS; CLIENTS = CLIENTS.filter(c => !c.sample); await persist(); renderHome(); toast('Samples removed', async () => { CLIENTS = kept; await persist(); renderHome(); }); };
+$('addBtn').onclick = () => go('#/new');
+$('menuBtn').onclick = () => { $('menu').hidden = !$('menu').hidden; };
+
+/* ═════════ CLIENT VIEW ═════════ */
+function progHTML(text) {
+  const lines = String(text || '').split('\n'); let html = '', inList = false;
+  const close = () => { if (inList) { html += '</ul>'; inList = false; } };
+  for (const raw of lines) {
+    const l = raw.trim(); if (!l) { close(); continue; }
+    if (/^#{1,3}\s+/.test(l)) { close(); html += '<h5>' + esc(l.replace(/^#{1,3}\s+/, '')) + '</h5>'; }
+    else if (/^[-*•]\s+/.test(l)) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + esc(l.replace(/^[-*•]\s+/, '')) + '</li>'; }
+    else { close(); html += '<p style="margin:4px 0">' + esc(l) + '</p>'; }
+  }
+  close(); return html;
+}
+let previewOn = false;
+function renderView(c) {
+  $('vTitle').textContent = c.name;
+  const url = safeUrl(c.programUrl), ph = digits(c.phone);
+  const smsBody = url ? encodeURIComponent('Here’s your program: ' + url) : '';
+  let h = '<div class="hero"><div class="av">' + esc(initials(c.name)) + '</div><div><h3>' + esc(c.name) + '</h3><div class="sub">' +
+    esc(c.programName || '') + ' <span class="pill ' + esc(c.status) + '">' + esc(c.status) + '</span></div></div></div>';
+  h += '<div class="actions">';
+  if (c.programType === 'link' && url) {
+    h += '<a class="act big" href="' + esc(url) + '" target="_blank" rel="noopener">Open program ↗</a>';
+    h += '<button class="act" type="button" id="copyLink">Copy link</button>';
+    h += '<button class="act" type="button" id="togglePrev">' + (previewOn ? 'Hide preview' : 'Preview') + '</button>';
+  }
+  if (ph) {
+    h += '<a class="act" href="sms:' + esc(ph) + '">💬 Text</a><a class="act" href="tel:' + esc(ph) + '">📞 Call</a>';
+    if (url) h += '<a class="act" href="sms:' + esc(ph) + '&body=' + smsBody + '">Send program</a>';
+  }
+  if (c.email) h += '<a class="act" href="mailto:' + esc(c.email) + '">✉️ Email</a>';
+  h += '</div>';
+  if (c.programType === 'link' && url && previewOn) h += '<iframe class="frame" src="' + esc(url) + '" title="Program preview" loading="lazy" referrerpolicy="no-referrer"></iframe><div class="note">Some sites (Notion, Trainerize, private Sheets) block previews — use Open program.</div>';
+  if (c.programType === 'inline') h += '<div class="box"><h4>Program</h4><div class="prog">' + (c.programContent ? progHTML(c.programContent) : '<p>No program written yet.</p>') + '</div></div>';
+  if (c.programType === 'link' && !url) h += '<div class="box"><h4>Program</h4><p>No link saved yet — tap Edit to add one.</p></div>';
+  if (c.limitations) h += '<div class="box warnbox"><h4>⚠ Injuries / limitations</h4><p>' + esc(c.limitations) + '</p></div>';
+  if (c.goals) h += '<div class="box"><h4>Goals</h4><p>' + esc(c.goals) + '</p></div>';
+  if (c.notes) h += '<div class="box"><h4>Notes</h4><p>' + esc(c.notes) + '</p></div>';
+  const meta = [];
+  if (c.checkInDay) meta.push('Check-in: <b>' + esc(c.checkInDay) + '</b>');
+  if (c.phone) meta.push('Phone: ' + esc(c.phone));
+  if (c.email) meta.push('Email: ' + esc(c.email));
+  meta.push('Updated ' + esc(fmtDate(c.updatedAt)));
+  h += '<div class="box"><h4>Details</h4><p>' + meta.join('<br>') + '</p>' + ((c.tags || []).length ? '<div class="tags" style="margin-top:10px">' + c.tags.map(t => '<span class="tag">#' + esc(t) + '</span>').join('') + '</div>' : '') + '</div>';
+  h += '<div class="foot"><button class="ibtn" type="button" id="vPin">' + (c.pinned ? '★ Unpin' : '☆ Pin') + '</button>' +
+    (c.status === 'Archived' ? '<button class="ibtn" type="button" id="vRestore">Restore</button><button class="ibtn" type="button" id="vDelete" style="color:var(--bad)">Delete forever</button>' : '<button class="ibtn" type="button" id="vArchive">Archive</button>') + '</div>';
+  $('vBody').innerHTML = h;
+  const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+  on('copyLink', async () => { try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { prompt('Copy this link:', url); } });
+  on('togglePrev', () => { previewOn = !previewOn; renderView(c); });
+  on('vPin', async () => { c.pinned = !c.pinned; await persist(); renderView(c); });
+  on('vArchive', async () => { const prev = c.status; c.status = 'Archived'; c.updatedAt = Date.now(); await persist(); go(''); toast(c.name + ' archived', async () => { c.status = prev; await persist(); renderHome(); }); });
+  on('vRestore', async () => { c.status = 'Active'; c.updatedAt = Date.now(); await persist(); renderView(c); toast('Restored'); });
+  on('vDelete', async () => { if (!confirm('Delete ' + c.name + ' forever? This cannot be undone.')) return; CLIENTS = CLIENTS.filter(x => x.id !== c.id); settings.recent = (settings.recent || []).filter(i => i !== c.id); saveSettings(); await persist(); go(''); toast('Deleted'); });
+  $('vEdit').onclick = () => go('#/edit/' + c.id);
+}
+async function openClient(c) {
+  c.lastOpenedAt = Date.now();
+  settings.recent = [c.id, ...(settings.recent || []).filter(i => i !== c.id)].slice(0, 8); saveSettings();
+  persist(); previewOn = false; renderView(c);
+}
+
+/* ═════════ ADD / EDIT ═════════ */
+let EDIT_ID = null, PT = 'link';
+function setPT(t) { PT = t; document.querySelectorAll('[data-pt]').forEach(b => b.classList.toggle('on', b.dataset.pt === t)); document.querySelectorAll('[data-show]').forEach(el => el.hidden = el.dataset.show !== t); }
+document.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => setPT(b.dataset.pt));
+function fillForm(c) {
+  const f = $('eForm'); EDIT_ID = c ? c.id : null;
+  $('eTitle').textContent = c ? 'Edit ' + c.name.split(' ')[0] : 'New client';
+  ['name', 'programName', 'programUrl', 'programContent', 'phone', 'email', 'goals', 'limitations', 'notes'].forEach(k => f[k].value = c ? (c[k] || '') : '');
+  f.status.value = c ? c.status : 'Active'; f.checkInDay.value = c ? (c.checkInDay || '') : '';
+  f.tags.value = c ? (c.tags || []).join(', ') : ''; f.pinned.checked = c ? !!c.pinned : false;
+  setPT(c ? c.programType : 'link');
+  setTimeout(() => f.name.focus(), 50);
+}
+$('eForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = $('eForm'), name = f.name.value.trim(); if (!name) { f.name.focus(); return; }
+  const data = { name, programName: f.programName.value.trim(), programType: PT, programUrl: fixUrl(f.programUrl.value), programContent: f.programContent.value,
+    status: f.status.value, checkInDay: f.checkInDay.value, tags: f.tags.value.split(',').map(t => t.trim().toLowerCase()).filter(Boolean),
+    phone: f.phone.value.trim(), email: f.email.value.trim(), goals: f.goals.value.trim(), limitations: f.limitations.value.trim(), notes: f.notes.value.trim(), pinned: f.pinned.checked, updatedAt: Date.now() };
+  let c = EDIT_ID && byId(EDIT_ID);
+  if (c) { Object.assign(c, data); delete c.sample; }
+  else { c = Object.assign({ id: uid(), createdAt: Date.now(), lastOpenedAt: 0 }, data); CLIENTS.push(c); }
+  await persist(); toast('Saved');
+  history.replaceState(null, '', '#/c/' + c.id); route();
+});
+
+/* ═════════ IMPORT / EXPORT ═════════ */
+let IMPORT = [];
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+const COLS = { name: ['name', 'client', 'client name', 'full name'], programUrl: ['link', 'url', 'program', 'program link', 'program url'], notes: ['notes', 'note'], phone: ['phone', 'phone number', 'mobile', 'cell'], email: ['email', 'e-mail'], tags: ['tags', 'tag'], status: ['status'], programName: ['program name', 'plan'], goals: ['goals', 'goal'], limitations: ['limitations', 'injuries', 'injury'], checkInDay: ['check-in day', 'checkin day', 'check in day', 'check-in'] };
+function fromRows(rows) {
+  if (!rows.length) return [];
+  const head = rows[0].map(h => norm(h).trim());
+  const hasHead = head.some(h => COLS.name.includes(h));
+  if (!hasHead) return rows.map(r => fromLine(r.join(', ')));
+  const idx = {}; Object.keys(COLS).forEach(k => { const i = head.findIndex(h => COLS[k].includes(h)); if (i >= 0) idx[k] = i; });
+  return rows.slice(1).map(r => {
+    const g = k => idx[k] != null ? (r[idx[k]] || '').trim() : '';
+    const st = g('status'); const status = /pause/i.test(st) ? 'Paused' : /archiv|inactive|done/i.test(st) ? 'Archived' : 'Active';
+    return mk({ name: g('name'), programUrl: fixUrl(g('programUrl')), notes: g('notes'), phone: g('phone'), email: g('email'), tags: g('tags').split(/[;,|]/).map(t => t.trim().toLowerCase()).filter(Boolean), status, programName: g('programName'), goals: g('goals'), limitations: g('limitations'), checkInDay: g('checkInDay') });
+  }).filter(c => c.name);
+}
+function fromLine(line) {
+  const m = line.match(/https?:\/\/\S+|\b[a-z0-9-]+\.(?:github\.io|com|net|org|app|so|io)\/\S*/i);
+  const url = m ? fixUrl(m[0].replace(/[),.;]+$/, '')) : '';
+  let rest = m ? line.replace(m[0], '\u0000') : line;
+  const parts = rest.split(/\u0000|\t|\s[-–—|]\s|,/).map(s => s.trim()).filter(Boolean);
+  const name = (parts.shift() || '').replace(/[-–—|:]+$/, '').trim();
+  return mk({ name, programUrl: url, notes: parts.join(', ') });
+}
+function mk(d) { const t = Date.now(); return Object.assign({ id: uid(), status: 'Active', tags: [], programType: d.programUrl || !d.programContent ? 'link' : 'inline', programUrl: '', programContent: '', programName: '', phone: '', email: '', goals: '', limitations: '', notes: '', checkInDay: '', pinned: false, createdAt: t, updatedAt: t, lastOpenedAt: 0 }, d); }
+function showImport(list) {
+  const keyOf = c => norm(c.name) + '|' + (c.programUrl || '');
+  const have = new Set(CLIENTS.map(keyOf));
+  IMPORT = list.filter(c => c.name && !have.has(keyOf(c)));
+  const dupes = list.length - IMPORT.length;
+  $('impCount').textContent = IMPORT.length ? IMPORT.length + ' new client' + (IMPORT.length === 1 ? '' : 's') + (dupes ? ' · ' + dupes + ' already here (skipped)' : '') : (list.length ? 'All already in your list' : '');
+  $('impPreview').innerHTML = IMPORT.slice(0, 100).map(c => '<div class="row"><div class="av">' + esc(initials(c.name)) + '</div><div class="mid"><div class="nm">' + esc(c.name) + '</div><div class="sub">' + esc(c.programUrl || c.notes || 'No link') + '</div></div></div>').join('');
+  $('impGo').disabled = !IMPORT.length; $('impGo').textContent = IMPORT.length ? 'Import ' + IMPORT.length : 'Import';
+}
+$('impText').addEventListener('input', () => { const t = $('impText').value; showImport(/\bname\b/i.test(t.split('\n')[0]) ? fromRows(parseCSV(t)) : t.split('\n').map(l => l.trim()).filter(Boolean).map(fromLine).filter(c => c.name)); });
+$('impFile').addEventListener('change', async () => {
+  const file = $('impFile').files[0]; if (!file) return;
+  const text = await file.text();
+  if (/\.json$/i.test(file.name) || /^\s*[\[{]/.test(text)) {
+    try { const j = JSON.parse(text); const arr = Array.isArray(j) ? j : j.clients || []; showImport(arr.map(c => mk(Object.assign({}, c, { id: c.id || uid() })))); }
+    catch (e) { toast('That JSON file could not be read'); }
+  } else showImport(fromRows(parseCSV(text)));
+});
+$('impGo').onclick = async () => { const n = IMPORT.length; const ids = IMPORT.map(c => c.id); CLIENTS.push(...IMPORT); IMPORT = []; await persist(); go(''); toast(n + ' clients imported', async () => { CLIENTS = CLIENTS.filter(c => !ids.includes(c.id)); await persist(); renderHome(); }); };
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const stamp = () => new Date().toISOString().slice(0, 10);
+function exportCsv() {
+  const cols = ['name', 'programName', 'status', 'programUrl', 'programContent', 'phone', 'email', 'tags', 'checkInDay', 'goals', 'limitations', 'notes', 'pinned', 'updatedAt'];
+  const cell = v => { const s = Array.isArray(v) ? v.join('; ') : (typeof v === 'number' && v > 1e12 ? new Date(v).toISOString() : String(v == null ? '' : v)); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  download('coach-dashboard-' + stamp() + '.csv', [cols.join(','), ...CLIENTS.map(c => cols.map(k => cell(c[k])).join(','))].join('\n'), 'text/csv');
+}
+
+/* ═════════ MENU ═════════ */
+const THEMES = ['system', 'light', 'dark'];
+function applyTheme() { const t = settings.theme || 'system'; if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t; $('themeName').textContent = t[0].toUpperCase() + t.slice(1); }
+$('menu').addEventListener('click', async e => {
+  const m = e.target.closest('[data-m]'); if (!m) return; const a = m.dataset.m;
+  if (a !== 'theme') $('menu').hidden = true;
+  if (a === 'import') go('#/import');
+  if (a === 'exportJson') download('coach-dashboard-' + stamp() + '.json', JSON.stringify({ app: 'coach-dashboard', v: 1, exportedAt: new Date().toISOString(), clients: CLIENTS }, null, 2), 'application/json');
+  if (a === 'exportCsv') exportCsv();
+  if (a === 'theme') { settings.theme = THEMES[(THEMES.indexOf(settings.theme || 'system') + 1) % 3]; saveSettings(); applyTheme(); }
+  if (a === 'pin') showLock('set');
+  if (a === 'lock') { if (Store.hasPin()) location.reload(); else { toast('Set a PIN first'); showLock('set'); } }
+});
+
+/* ═════════ ROUTER ═════════ */
+function go(h) { if (location.hash === h || (!h && !location.hash)) route(); else location.hash = h; }
+function route() {
+  const h = location.hash;
+  ['view', 'edit', 'imp'].forEach(id => $(id).hidden = true);
+  if (h && h !== '#' && document.activeElement === $('q')) $('q').blur();
+  let m;
+  if ((m = h.match(/^#\/c\/(.+)$/)) && byId(m[1])) { $('view').hidden = false; $('view').scrollTop = 0; openClient(byId(m[1])); }
+  else if ((m = h.match(/^#\/edit\/(.+)$/)) && byId(m[1])) { $('edit').hidden = false; fillForm(byId(m[1])); }
+  else if (h === '#/new') { $('edit').hidden = false; fillForm(null); }
+  else if (h === '#/import') { $('imp').hidden = false; $('impText').value = ''; $('impFile').value = ''; showImport([]); }
+  else { renderHome(); if (!matchMedia('(hover:none)').matches || !$('q').value) setTimeout(() => $('q').focus({ preventScroll: true }), 30); }
+  document.body.style.overflow = h && h !== '#' ? 'hidden' : '';
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && location.hash && location.hash !== '#') { e.preventDefault(); go(''); return; }
+  const typing = e.target.matches('input,textarea,select');
+  if (e.key === '/' && !typing) { e.preventDefault(); if (location.hash) go(''); setTimeout(() => $('q').focus(), 40); }
+});
+
+/* ═════════ LOCK ═════════ */
+let LOCK_MODE = 'unlock';
+function showLock(mode) {
+  LOCK_MODE = mode; $('lock').hidden = false; $('lockErr').textContent = ''; $('pin').value = ''; $('pin2').value = '';
+  const set = mode !== 'unlock';
+  $('pin2').hidden = !set; $('skipPin').hidden = mode !== 'first';
+  $('lockMsg').textContent = mode === 'unlock' ? 'Enter your PIN' : mode === 'first' ? 'Choose a PIN to protect client info on this device' : 'Choose a new PIN (leave empty to remove it)';
+  $('lockBtn').textContent = set ? 'Save PIN' : 'Unlock';
+  if (mode === 'set') { $('skipPin').hidden = false; $('skipPin').textContent = 'Cancel'; }
+  setTimeout(() => $('pin').focus(), 50);
+}
+$('skipPin').onclick = async () => { if (LOCK_MODE === 'first') { settings.pinSkipped = true; saveSettings(); await Store.save(CLIENTS); } $('lock').hidden = true; startApp(); };
+$('lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = $('pin').value.trim();
+  if (LOCK_MODE === 'unlock') {
+    try { CLIENTS = await Store.unlock(p); $('lock').hidden = true; startApp(); }
+    catch (err) { $('lockErr').textContent = 'Wrong PIN'; $('pin').value = ''; $('pin').focus(); }
+    return;
+  }
+  if (p && !/^\d{4,12}$/.test(p)) { $('lockErr').textContent = 'Use 4–12 digits'; return; }
+  if (p !== $('pin2').value.trim()) { $('lockErr').textContent = 'PINs don’t match'; return; }
+  if (!p && LOCK_MODE === 'first') { $('lockErr').textContent = 'Enter a PIN, or tap Skip'; return; }
+  await Store.setPin(p, CLIENTS); $('lock').hidden = true; toast(p ? 'PIN saved' : 'PIN removed'); startApp();
+});
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (Store.hasPin() && hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000) location.reload();
+});
+
+/* ═════════ BOOT ═════════ */
+let started = false;
+function startApp() { if (started) { route(); return; } started = true; $('home').hidden = false; applyTheme(); route(); }
+applyTheme();
+if (Store.hasPin()) showLock('unlock');
+else {
+  const plain = Store.loadPlain();
+  CLIENTS = plain || SEED.map(c => Object.assign({}, c));
+  if (!plain && !settings.pinSkipped) showLock('first'); else { if (!plain) Store.save(CLIENTS); startApp(); }
+}
+
+}
+</script>
+</body>
+</html>
